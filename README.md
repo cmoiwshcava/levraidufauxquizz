@@ -39,7 +39,11 @@ Créer un dépôt, y déposer tous les fichiers (en gardant les dossiers), puis 
 ## Charte graphique « Le vrai du faux »
 
 - Couleurs : rose `#fd4980`, violet `#8858f0`, noir `#161616`, blanc `#ffffff`.
-- Polices : Frusy Regular et Frusy Line Regular (`fonts/`). Les fichiers d'origine n'ont pas de dessin pour les accents (é s'affiche e) : les versions du dossier `fonts/` ont été complétées avec les accents français par `tools/accents.py` (nécessite `pip install fonttools shapely`).
+- Polices (`fonts/`), toutes dérivées de Frusy Regular et Frusy Line Regular :
+  - les fichiers d'origine n'ont pas d'accents (é s'affiche e) : `tools/accents.py` les ajoute ;
+  - `tools/align_line.py` cale Frusy Line sur Frusy Regular pour superposer le trait noir (avec les contre-formes) sur le remplissage couleur ;
+  - `tools/make_read.py` fabrique `frusy-read.ttf` (Frusy avec les contre-formes découpées) pour le texte courant.
+  - Outils : `pip install fonttools shapely`.
 - Effets : lettres « autocollant », animations papier (filtres feTurbulence + feDisplacementMap dans `index.html`), cartes de transition plein écran comme « manche 1 » et « démasqué ! ».
 
 ## Fichiers

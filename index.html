@@ -6,6 +6,7 @@
 <title>Le vrai du faux</title>
 <link rel="preload" href="fonts/frusy.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/frusy-line.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/frusy-read.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -16,9 +17,10 @@
 <!-- Filtres « papier » : déformation par bruit (turbulent displace) -->
 <svg class="fx" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="boil1" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil2" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil3" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil1" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil2" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil3" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="bleed" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="b"/><feComponentTransfer in="b"><feFuncA type="table" tableValues="0 0 .9 1 1"/></feComponentTransfer></filter>
     <symbol id="loupe" viewBox="0 0 120 150">
       <path d="M46 86 L16 134" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
       <circle cx="70" cy="52" r="38" stroke="#161616" stroke-width="26" fill="none"/>
@@ -30,7 +32,7 @@
   </defs>
 </svg>
 
-<main id="paper" class="boil">
+<main id="paper">
 
 <!-- 1. Choix de la matière -->
 <section class="screen" id="scr-subject">
@@ -170,7 +172,7 @@
 
 <!-- Fenêtre de confirmation -->
 <div class="modal" id="modal" hidden>
-  <div class="box boil" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="modal-text">
     <p id="modal-text"></p>
     <div class="nav">
       <button class="btn ghost" id="modal-no" type="button">non</button>
@@ -180,7 +182,7 @@
 </div>
 
 <!-- Carte de transition plein écran -->
-<div class="trans" id="trans" hidden><div class="sheet"><div class="paper-fx boil"><div class="rim"></div><div class="face"><div id="trans-text"></div></div></div></div></div>
+<div class="trans" id="trans" hidden><div class="sheet"><div class="paper-fx"><div class="rim"></div><div class="face"><div id="trans-text"></div></div></div></div></div>
 
 <!-- Filigrane -->
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
