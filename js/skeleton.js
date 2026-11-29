@@ -124,9 +124,9 @@
     svg.setAttribute('viewBox', FULL.join(' '));
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.innerHTML = `<defs>
-<linearGradient id="${pfx}bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7efe0"/><stop offset="1" stop-color="#d4c3a5"/></linearGradient>
-<linearGradient id="${pfx}musc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d66"/><stop offset="1" stop-color="#b0131f"/></linearGradient>
-<pattern id="${pfx}fib" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(78)"><line x1="0" y1="0" x2="0" y2="5" stroke="#5e0710" stroke-width="1" stroke-opacity=".4"/></pattern></defs>
+<linearGradient id="${pfx}bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2dee8"/></linearGradient>
+<linearGradient id="${pfx}musc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd4980"/><stop offset="1" stop-color="#e0336d"/></linearGradient>
+<pattern id="${pfx}fib" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(78)"><line x1="0" y1="0" x2="0" y2="5" stroke="#161616" stroke-width="1" stroke-opacity=".35"/></pattern></defs>
 <g class="view" data-v="f" transform="translate(${OFF.f})">${front().map(o => layer(o, pfx)).join('')}${muscles('f', pfx)}<text class="vlab" x="150" y="878">Vue de face</text></g>
 <g class="view" data-v="b" transform="translate(${OFF.b})">${back().map(o => layer(o, pfx)).join('')}${muscles('b', pfx)}<text class="vlab" x="150" y="878">Vue de dos</text></g>`;
   }

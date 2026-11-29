@@ -16,8 +16,11 @@
 
   /* ---------- outils ---------- */
   function show(id) {
-    document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== id; });
+    document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== id; if (s.id === id) replay(s, 'enter'); });
     if (id !== 'scr-admin') stopAdminRefresh();
+    const jury = id === 'scr-admin' || id === 'scr-slides';
+    document.body.classList.toggle('jury', jury);
+    $('mark-bg').setAttribute('fill', jury || id === 'scr-subject' ? '#fd4980' : '#8858f0');
   }
   function ask(text, yes) {
     return new Promise(resolve => {
@@ -34,6 +37,21 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const hhmm = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
   const subjectLabel = id => (SUBJECTS.find(s => s.id === id) || {}).label || id;
+  const stk = (e, text) => { e.textContent = text; e.dataset.t = text; return e; };
+  const sticker = (text, color) => stk(el('span', 'stk' + (color ? ' ' + color : '')), text);
+  const replay = (e, cls) => { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
+  const item = () => quiz().itemLabel.toLowerCase();
+  /* Carte de transition plein écran, façon « manche 1 » : [[texte, couleur], ...] */
+  function transition(parts) {
+    return new Promise(resolve => {
+      const t = $('trans'), box = $('trans-text'); box.textContent = '';
+      parts.forEach(([txt, col], k) => { if (k) box.append(' '); box.append(sticker(txt, col)); });
+      t.hidden = false; replay(t, 'go');
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(resolve, reduce ? 0 : 560);
+      setTimeout(() => { t.hidden = true; t.classList.remove('go'); }, reduce ? 0 : 1250);
+    });
+  }
 
   /* ---------- 1. matière ---------- */
   function renderSubjects() {
@@ -42,7 +60,7 @@
       const ok = !!(window.QUIZZES && window.QUIZZES[s.id]);
       const b = el('button', 'choice'); b.type = 'button'; b.disabled = !ok;
       b.append(el('span', null, s.label));
-      if (!ok) b.append(el('small', null, 'Bientôt'));
+      if (!ok) b.append(el('small', null, 'bientôt'));
       b.addEventListener('click', () => pickSubject(s.id));
       box.append(b);
     }
@@ -68,7 +86,7 @@
     if (!v) { $('name-msg').textContent = 'Écris ton prénom pour commencer.'; return; }
     if (v.toLowerCase() === ADMIN_WORD) { openAdmin(); return; }
     st.name = v; st.answers = Array(quiz().count).fill(''); st.i = 0; st.full = false;
-    show('scr-quiz'); renderQuestion(false); $('q-input').focus();
+    transition([["c'est", ''], ['parti !', 'purple']]).then(() => { show('scr-quiz'); renderQuestion(false); $('q-input').focus(); });
   });
   $('name-back').addEventListener('click', () => show('scr-subject'));
 
@@ -77,19 +95,19 @@
   function renderQuestion(animate) {
     const q = quiz(), n = q.count;
     if (!mountedQ) { q.mount($('q-svg')); mountedQ = true; }
-    $('q-who').textContent = `${subjectLabel(st.subject)} · ${st.name}`;
+    stk($('q-who'), st.name);
     $('q-count').textContent = `${st.i + 1} / ${n}`;
-    $('q-num').textContent = `${q.itemLabel} ${st.i + 1} sur ${n}`;
-    $('q-prompt').textContent = q.prompt;
+    $('q-num').textContent = `${item()} ${st.i + 1} sur ${n}`;
+    stk($('q-prompt'), q.prompt.toLowerCase());
     $('q-input').value = st.answers[st.i];
     $('q-prev').disabled = st.i === 0;
-    $('q-next').textContent = st.i === n - 1 ? 'Terminer' : 'Suivant';
-    $('q-full').textContent = st.full ? 'Revenir au zoom' : 'Voir le squelette entier';
+    $('q-next').textContent = st.i === n - 1 ? 'terminer' : 'suivant';
+    $('q-full').textContent = st.full ? 'revenir au zoom' : 'voir le squelette entier';
     const steps = $('q-steps'); steps.textContent = '';
     for (let k = 0; k < n; k++) steps.append(el('i', k === st.i ? 'cur' : st.answers[k].trim() ? 'done' : ''));
     q.show($('q-svg'), st.i, st.full, animate);
   }
-  function goQuestion(k) { st.i = k; st.full = false; renderQuestion(true); $('q-input').focus(); }
+  function goQuestion(k) { st.i = k; st.full = false; renderQuestion(true); replay($('q-stage'), 'slap'); $('q-input').focus(); }
   $('q-input').addEventListener('input', () => {
     st.answers[st.i] = $('q-input').value;
     const dot = $('q-steps').children[st.i]; if (dot) dot.className = 'cur';
@@ -99,7 +117,7 @@
   $('q-prev').addEventListener('click', () => { if (st.i > 0) goQuestion(st.i - 1); });
   $('q-full').addEventListener('click', () => { st.full = !st.full; renderQuestion(true); });
   $('q-cancel').addEventListener('click', async () => {
-    if (await ask('Annuler le quiz ? Tes réponses seront effacées.', 'Annuler le quiz')) { st.answers = []; show('scr-subject'); }
+    if (await ask('Annuler le quiz ? Tes réponses seront effacées.', 'oui, annuler')) { st.answers = []; show('scr-subject'); }
     else $('q-input').focus();
   });
 
@@ -107,18 +125,18 @@
   function openReview() {
     const q = quiz(), list = $('review-list'); list.textContent = '';
     st.answers.forEach((a, k) => {
-      const li = el('li'); li.append(el('span', null, `${q.itemLabel} ${k + 1}`));
-      const t = a.trim(); li.append(el('span', t ? '' : 'empty', t || 'Pas de réponse'));
+      const li = el('li'); li.append(el('span', null, `${item()} ${k + 1}`));
+      const t = a.trim(); li.append(el('span', t ? '' : 'empty', t || 'pas de réponse'));
       list.append(li);
     });
     const empty = st.answers.filter(a => !a.trim()).length;
     $('review-msg').textContent = empty ? `Il te manque ${empty} réponse${empty > 1 ? 's' : ''}. Tu peux revenir en arrière ou enregistrer quand même.` : '';
-    $('review-save').disabled = false; $('review-save').textContent = 'Enregistrer mes réponses';
+    $('review-save').disabled = false; $('review-save').textContent = 'enregistrer';
     show('scr-review');
   }
   $('review-back').addEventListener('click', () => { show('scr-quiz'); goQuestion(quiz().count - 1); });
   $('review-save').addEventListener('click', async () => {
-    const b = $('review-save'); b.disabled = true; b.textContent = 'Enregistrement…';
+    const b = $('review-save'); b.disabled = true; b.textContent = 'envoi…';
     const rec = { id: newId(), name: st.name, subject: st.subject, answers: st.answers.map(a => a.trim()), savedAt: new Date().toISOString() };
     try {
       await Store.save(st.subject, rec);
@@ -126,7 +144,7 @@
       show('scr-thanks');
     } catch (e) {
       $('review-msg').textContent = "L'enregistrement n'a pas marché. Vérifie la connexion puis réessaie.";
-      b.disabled = false; b.textContent = 'Réessayer';
+      b.disabled = false; b.textContent = 'réessayer';
     }
   });
 
@@ -134,7 +152,7 @@
   function stopAdminRefresh() { clearInterval(st.adminTimer); st.adminTimer = null; }
   async function openAdmin() {
     show('scr-admin');
-    $('a-title').textContent = `${subjectLabel(st.subject)} · Administration`;
+    $('a-subject').textContent = subjectLabel(st.subject).toLowerCase();
     const mode = await Store.mode();
     $('a-mode').textContent = {
       claude: 'Les réponses des autres PC arrivent ici automatiquement.',
@@ -163,7 +181,7 @@
     $('a-launch').disabled = !list.length;
   }
   $('a-reset').addEventListener('click', async () => {
-    if (!(await ask('Effacer toutes les participations ? Les PC pourront refaire le quiz.', 'Tout effacer'))) return;
+    if (!(await ask('Effacer toutes les participations ? Les PC pourront refaire le quiz.', 'tout effacer'))) return;
     try { await Store.reset(st.subject); await refreshAdmin(); }
     catch (e) { $('a-msg').textContent = "La réinitialisation n'a pas marché. Réessaie."; }
   });
@@ -172,7 +190,7 @@
     if (!st.slide.list.length) return;
     stopAdminRefresh();
     Object.assign(st.slide, { i: 0, full: false, reveal: false });
-    show('scr-slides'); renderSlide(false);
+    transition([[`${item()} 1`, '']]).then(() => { show('scr-slides'); renderSlide(false); });
   });
   $('a-quit').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); show('scr-subject'); });
 
@@ -180,48 +198,56 @@
   let mountedS = false;
   function renderSlide(animate) {
     const q = quiz(), n = q.count, sl = st.slide;
-    $('s-title').textContent = `${subjectLabel(st.subject)} · Réponses`;
     if (sl.i >= n) return renderScores();
     $('s-grid').hidden = false; $('s-scores').hidden = true;
     if (!mountedS) { q.mount($('s-svg')); mountedS = true; }
     $('s-count').textContent = `${sl.i + 1} / ${n}`;
-    $('s-num').textContent = `${q.itemLabel} ${sl.i + 1} sur ${n}`;
-    $('s-answer').textContent = sl.reveal ? q.answer(sl.i) : 'Bonne réponse cachée';
-    $('s-answer').className = sl.reveal ? 'shown' : '';
-    $('s-reveal').textContent = sl.reveal ? 'Cacher la bonne réponse' : 'Afficher la bonne réponse';
-    $('s-full').textContent = sl.full ? 'Revenir au zoom' : 'Voir le squelette entier';
+    $('s-num').textContent = `${item()} ${sl.i + 1} sur ${n}`;
+    stk($('s-answer'), sl.reveal ? q.answer(sl.i) : '? ? ?');
+    $('s-answer').className = sl.reveal ? 'stk pink' : 'stk';
+    $('s-reveal').textContent = sl.reveal ? 'cacher la réponse' : 'démasquer';
+    $('s-full').textContent = sl.full ? 'revenir au zoom' : 'voir le squelette entier';
     $('s-prev').disabled = sl.i === 0;
-    $('s-next').textContent = sl.i === n - 1 ? 'Voir les scores' : 'Suivant';
+    $('s-next').textContent = sl.i === n - 1 ? 'scores' : 'suivant';
     const ul = $('s-list'); ul.textContent = '';
     for (const r of sl.list) {
       const a = String((Array.isArray(r.answers) ? r.answers[sl.i] : '') || '').trim();
-      const li = el('li', sl.reveal ? (q.check(sl.i, a) ? 'ok' : 'ko') : '');
-      li.append(el('span', 'who', String(r.name || 'Sans prénom')));
-      li.append(el('span', a ? 'what' : 'what empty', a || 'Pas de réponse'));
+      const li = el('li');
+      li.append(el('span', 'who', String(r.name || 'sans prénom')));
+      li.append(el('span', a ? 'what' : 'what empty', a || 'pas de réponse'));
+      const tag = el('span', 'tag');
+      if (sl.reveal) { const ok = q.check(sl.i, a); tag.append(sticker(ok ? 'VRAI' : 'FAUX', ok ? 'pink' : 'purple')); }
+      li.append(tag);
       ul.append(li);
     }
     q.show($('s-svg'), sl.i, sl.full, animate);
   }
   function renderScores() {
     const q = quiz(), n = q.count;
-    $('s-grid').hidden = true; $('s-scores').hidden = false; $('s-count').textContent = 'Fin';
+    $('s-grid').hidden = true; $('s-scores').hidden = false; $('s-count').textContent = 'fin';
     const rows = st.slide.list.map(r => {
       const ans = Array.isArray(r.answers) ? r.answers : [];
       let s = 0; for (let k = 0; k < n; k++) if (q.check(k, ans[k])) s++;
       return { name: String(r.name || 'Sans prénom'), s };
     }).sort((a, b) => b.s - a.s);
     const ul = $('s-score-list'); ul.textContent = '';
-    for (const r of rows) { const li = el('li'); li.append(el('span', null, r.name), el('span', null, `${r.s} / ${n}`)); ul.append(li); }
+    for (const r of rows) { const li = el('li'); li.append(el('span', 'n', r.name), el('span', 'p', `${r.s} / ${n}`)); ul.append(li); }
   }
   const slideGo = d => {
     const n = quiz().count, k = st.slide.i + d;
     if (k < 0 || k > n) return;
-    Object.assign(st.slide, { i: k, reveal: false, full: false }); renderSlide(true);
+    Object.assign(st.slide, { i: k, reveal: false, full: false });
+    if (d > 0) transition(k >= n ? [['les', ''], ['SCORES', 'purple']] : [[`${item()} ${k + 1}`, '']]).then(() => renderSlide(false));
+    else { renderSlide(true); replay($('s-stage'), 'slap'); }
   };
   $('s-next').addEventListener('click', () => slideGo(1));
   $('s-prev').addEventListener('click', () => slideGo(-1));
   $('s-prev2').addEventListener('click', () => slideGo(-1));
-  $('s-reveal').addEventListener('click', () => { st.slide.reveal = !st.slide.reveal; renderSlide(false); });
+  $('s-reveal').addEventListener('click', () => {
+    st.slide.reveal = !st.slide.reveal;
+    if (st.slide.reveal) transition([['démasqué !', '']]).then(() => renderSlide(false));
+    else renderSlide(false);
+  });
   $('s-full').addEventListener('click', () => { st.slide.full = !st.slide.full; renderSlide(true); });
   const backToAdmin = () => openAdmin();
   $('s-quit').addEventListener('click', backToAdmin);

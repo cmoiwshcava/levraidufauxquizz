@@ -36,6 +36,12 @@ Créer un dépôt, y déposer tous les fichiers (en gardant les dossiers), puis 
 1. Créer `js/quizzes/geniebio.js` (ou `ingemedia.js`) en suivant l'interface de `js/quizzes/staps.js` : `count`, `prompt`, `itemLabel`, `mount(el)`, `show(el, i, full, animate)`, `check(i, texte)`, `answer(i)`.
 2. L'ajouter dans `index.html` avant `js/app.js`. Le bouton de la matière s'active tout seul.
 
+## Charte graphique « Le vrai du faux »
+
+- Couleurs : rose `#fd4980`, violet `#8858f0`, noir `#161616`, blanc `#ffffff`.
+- Polices : Frusy Regular et Frusy Line Regular (`fonts/`). Les fichiers d'origine n'ont pas de dessin pour les accents (é s'affiche e) : les versions du dossier `fonts/` ont été complétées avec les accents français par `tools/accents.py` (nécessite `pip install fonttools shapely`).
+- Effets : lettres « autocollant », animations papier (filtres feTurbulence + feDisplacementMap dans `index.html`), cartes de transition plein écran comme « manche 1 » et « démasqué ! ».
+
 ## Fichiers
 
 - `index.html`, `style.css` : écrans et mise en page.
