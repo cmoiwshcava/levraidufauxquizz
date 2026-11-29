@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. Choix de la matière -->
+<section class="screen" id="scr-subject">
+  <div class="narrow">
+    <h1>Choisis ta matière</h1>
+    <div class="choices" id="subjects"></div>
+  </div>
+</section>
+
+<!-- 2. Prénom -->
+<section class="screen" id="scr-name" hidden>
+  <div class="narrow">
+    <p class="kicker" id="name-subject"></p>
+    <h1>Ton prénom</h1>
+    <form id="name-form" autocomplete="off">
+      <input id="name-input" type="text" maxlength="30" placeholder="Prénom" spellcheck="false" aria-label="Ton prénom">
+      <button class="btn" type="submit">Valider</button>
+    </form>
+    <p class="msg" id="name-msg" aria-live="polite"></p>
+    <button class="link" id="name-back" type="button">Changer de matière</button>
+  </div>
+</section>
+
+<!-- 3. Quiz -->
+<section class="screen app" id="scr-quiz" hidden>
+  <header class="bar">
+    <span id="q-who"></span>
+    <span id="q-count"></span>
+    <button class="link" id="q-cancel" type="button">Annuler le quiz</button>
+  </header>
+  <div class="grid">
+    <div class="stage">
+      <svg id="q-svg" role="img" aria-label="Muscle à reconnaître sur le squelette"></svg>
+      <button class="pill" id="q-full" type="button">Voir le squelette entier</button>
+    </div>
+    <div class="side">
+      <p class="kicker" id="q-num"></p>
+      <h2 id="q-prompt"></h2>
+      <form id="q-form" autocomplete="off">
+        <input id="q-input" type="text" placeholder="Nom du muscle" spellcheck="false" autocapitalize="off" aria-label="Ta réponse">
+      </form>
+      <div class="nav">
+        <button class="btn ghost" id="q-prev" type="button">Précédent</button>
+        <button class="btn" id="q-next" type="button">Suivant</button>
+      </div>
+      <div class="steps" id="q-steps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Relecture avant enregistrement -->
+<section class="screen" id="scr-review" hidden>
+  <div class="narrow">
+    <h1>Tes réponses</h1>
+    <ol class="review" id="review-list"></ol>
+    <p class="msg" id="review-msg" aria-live="polite"></p>
+    <div class="nav">
+      <button class="btn ghost" id="review-back" type="button">Précédent</button>
+      <button class="btn" id="review-save" type="button">Enregistrer mes réponses</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Fin -->
+<section class="screen" id="scr-thanks" hidden>
+  <div class="narrow center">
+    <h1 class="huge">Merci d'avoir répondu.</h1>
+  </div>
+</section>
+
+<!-- 6. Admin : tableau de bord -->
+<section class="screen app" id="scr-admin" hidden>
+  <header class="bar">
+    <span id="a-title"></span>
+    <span></span>
+    <button class="link" id="a-quit" type="button">Quitter</button>
+  </header>
+  <div class="narrow wide">
+    <h1>Participations</h1>
+    <p class="note" id="a-mode"></p>
+    <table class="table">
+      <thead><tr><th>Prénom</th><th>Réponses</th><th>Envoyé à</th></tr></thead>
+      <tbody id="a-rows"></tbody>
+    </table>
+    <p class="msg" id="a-msg" aria-live="polite"></p>
+    <div class="nav">
+      <button class="btn ghost danger" id="a-reset" type="button">Réinitialiser les participations</button>
+      <button class="btn" id="a-launch" type="button">Lancer le diapo des réponses</button>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Admin : diapo des réponses -->
+<section class="screen app" id="scr-slides" hidden>
+  <header class="bar">
+    <span id="s-title"></span>
+    <span id="s-count"></span>
+    <button class="link" id="s-quit" type="button">Quitter le diapo</button>
+  </header>
+  <div class="grid" id="s-grid">
+    <div class="stage">
+      <svg id="s-svg" role="img" aria-label="Muscle de la question"></svg>
+      <button class="pill" id="s-full" type="button">Voir le squelette entier</button>
+    </div>
+    <div class="side">
+      <p class="kicker" id="s-num"></p>
+      <h2 id="s-answer">?</h2>
+      <ul class="answers" id="s-list"></ul>
+      <button class="btn ghost" id="s-reveal" type="button">Afficher la bonne réponse</button>
+      <div class="nav">
+        <button class="btn ghost" id="s-prev" type="button">Précédent</button>
+        <button class="btn" id="s-next" type="button">Suivant</button>
+      </div>
+    </div>
+  </div>
+  <div class="narrow wide" id="s-scores" hidden>
+    <h1>Scores</h1>
+    <ul class="scores" id="s-score-list"></ul>
+    <div class="nav">
+      <button class="btn ghost" id="s-prev2" type="button">Précédent</button>
+      <button class="btn" id="s-end" type="button">Terminer</button>
+    </div>
+  </div>
+</section>
+
+<!-- Fenêtre de confirmation -->
+<div class="modal" id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+    <p id="modal-text"></p>
+    <div class="nav">
+      <button class="btn ghost" id="modal-no" type="button">Non</button>
+      <button class="btn" id="modal-yes" type="button">Oui</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/skeleton.js"></script>
+<script src="js/quizzes/staps.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
