@@ -219,7 +219,7 @@
     $('s-num').textContent = `${item()} ${sl.i + 1} sur ${n}`;
     stk($('s-answer'), sl.reveal ? q.answer(sl.i) : '? ? ?');
     $('s-answer').className = sl.reveal ? 'stk pink' : 'stk';
-    $('s-reveal').textContent = sl.reveal ? 'cacher la réponse' : 'démasquer';
+    $('s-reveal').textContent = sl.reveal ? 'cacher la réponse' : 'afficher la réponse';
     $('s-full').textContent = sl.full ? 'revenir au zoom' : 'voir le squelette entier';
     $('s-prev').disabled = sl.i === 0;
     $('s-next').textContent = sl.i === n - 1 ? 'scores' : 'suivant';
@@ -257,11 +257,7 @@
   $('s-next').addEventListener('click', () => slideGo(1));
   $('s-prev').addEventListener('click', () => slideGo(-1));
   $('s-prev2').addEventListener('click', () => slideGo(-1));
-  $('s-reveal').addEventListener('click', () => {
-    st.slide.reveal = !st.slide.reveal;
-    if (st.slide.reveal) transition([['démasqué !', '']]).then(() => renderSlide(false));
-    else renderSlide(false);
-  });
+  $('s-reveal').addEventListener('click', () => { st.slide.reveal = !st.slide.reveal; renderSlide(false); });
   $('s-full').addEventListener('click', () => { st.slide.full = !st.slide.full; renderSlide(true); });
   const backToAdmin = () => openAdmin();
   $('s-quit').addEventListener('click', backToAdmin);
