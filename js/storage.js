@@ -3,7 +3,9 @@
    - "firebase" : site hébergé ailleurs (GitHub Pages…) avec une adresse Firebase dans js/config.js ;
    - "local"    : rien de configuré, les réponses restent dans le navigateur de ce PC. */
 (function () {
-  const base = String((window.QUIZ_CONFIG && window.QUIZ_CONFIG.firebaseUrl) || '').trim().replace(/\/+$/, '');
+  const cfg = window.QUIZ_CONFIG && window.QUIZ_CONFIG.firebaseUrl;
+  const urls = (Array.isArray(cfg) ? cfg : [cfg]).map(u => String(u || '').trim().replace(/\/+$/, '')).filter(Boolean);
+  let base = urls[0] || '';
   const clean = id => String(id).replace(/[^a-zA-Z0-9_-]/g, '');
 
   /* --- local --- */
@@ -32,6 +34,23 @@
     async reset(s) { await req('DELETE', `quiz/${clean(s)}/responses`); }
   };
 
+  /* Plusieurs adresses possibles (région inconnue) : on garde la première qui répond vraiment. */
+  async function pickFirebase() {
+    if (urls.length === 1) return urls[0];
+    for (const u of urls) {
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 5000);
+        const r = await fetch(`${u}/quiz.json?shallow=true`, { signal: ctl.signal });
+        clearTimeout(t);
+        if (!r.ok) continue;
+        const body = await r.json();
+        if (body && typeof body === 'object' && 'error' in body) continue;
+        return u;
+      } catch (e) { /* adresse suivante */ }
+    }
+    return urls[0];
+  }
+
   /* --- base intégrée de claude.ai --- */
   const viaClaude = db => {
     const col = s => db.collection('responses-' + clean(s));
@@ -45,7 +64,7 @@
 
   /* Choix du mode, une seule fois. */
   const ready = (async () => {
-    if (base) return { mode: 'firebase', impl: firebase };
+    if (urls.length) { base = await pickFirebase(); return { mode: 'firebase', impl: firebase }; }
     if (window.claude && typeof window.claude.use === 'function') {
       try {
         const db = await Promise.race([window.claude.use('db'), new Promise(r => setTimeout(() => r(null), 10000))]);
