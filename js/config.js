@@ -7,6 +7,10 @@
 
    Laisse vide ("") pour le mode local : les réponses restent dans le navigateur du PC. */
 window.QUIZ_CONFIG = {
+  /* Mode test : true = après « Merci d'avoir répondu », rafraîchir la page permet de refaire
+     le quiz avec un autre prénom sur le même PC. Remettre false pour le vrai jour. */
+  testMode: true,
+
   firebaseUrl: [
     "https://levraidufaux-9c967-default-rtdb.europe-west1.firebasedatabase.app",
     "https://levraidufaux-9c967-default-rtdb.firebaseio.com",

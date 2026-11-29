@@ -7,6 +7,7 @@
     { id: 'ingemedia', label: 'Ingémédia son' }
   ];
   const ADMIN_WORD = 'admin';
+  const TEST = !!(window.QUIZ_CONFIG && window.QUIZ_CONFIG.testMode);
 
   const $ = id => document.getElementById(id);
   const quiz = () => window.QUIZZES[st.subject];
@@ -49,7 +50,7 @@
   async function pickSubject(id) {
     st.subject = id;
     const lock = getLock(id);
-    if (lock && location.hash !== '#admin') {
+    if (lock && !TEST && location.hash !== '#admin') {
       try {
         if (await Store.get(id, lock)) { show('scr-thanks'); return; }
         setLock(id, null); // l'admin a réinitialisé : ce PC peut rejouer
@@ -121,7 +122,7 @@
     const rec = { id: newId(), name: st.name, subject: st.subject, answers: st.answers.map(a => a.trim()), savedAt: new Date().toISOString() };
     try {
       await Store.save(st.subject, rec);
-      setLock(st.subject, rec.id);
+      if (!TEST) setLock(st.subject, rec.id);
       show('scr-thanks');
     } catch (e) {
       $('review-msg').textContent = "L'enregistrement n'a pas marché. Vérifie la connexion puis réessaie.";
