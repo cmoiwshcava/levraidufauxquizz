@@ -20,22 +20,22 @@ button,input{font:inherit;color:inherit}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:screen;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- lettres autocollant ----------
-   ::before = couleur de remplissage (Frusy Regular), légèrement décalée et « baveuse » (filtre #bleed)
-   ::after  = trait noir avec les contre-formes (Frusy Line, calée sur Regular)
-   texte de l'élément invisible : il ne sert qu'à donner la taille. */
-.stk{position:relative;display:inline-block;isolation:isolate;font-family:Frusy,system-ui,sans-serif;font-weight:400;font-kerning:none;font-variant-ligatures:none;color:transparent;line-height:1.08;letter-spacing:0;white-space:nowrap;padding:.16em .18em;margin:-.16em -.18em;--fill:var(--white);animation:boil .2s steps(1) infinite}
-.stk::before,.stk::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;pointer-events:none}
-.stk::before{z-index:-1;color:var(--fill);transform:translate(.04em,.035em);filter:url(#bleed)}
-.stk::after{font-family:"Frusy Line",Frusy,sans-serif;color:var(--ink);-webkit-text-stroke:.014em var(--ink)}
+/* ---------- lettres autocollant (comme le logo) ----------
+   texte de l'élément = contour blanc (mots en couleur seulement), aligné sur le trait
+   ::before = couleur de remplissage (Frusy Regular), décalée en bas à droite : la couleur « bave » hors du trait
+   ::after  = trait noir avec les contre-formes (Frusy Line, calée sur Regular) */
+.stk{position:relative;display:inline-block;font-family:Frusy,system-ui,sans-serif;font-weight:400;font-kerning:none;font-variant-ligatures:none;color:transparent;line-height:1.08;letter-spacing:0;white-space:nowrap;padding:.16em .18em;margin:-.16em -.18em;--fill:var(--white)}
+.stk::before,.stk::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;pointer-events:none;text-shadow:none}
+.stk::before{color:var(--fill);transform:translate(.045em,.04em)}
+.stk::after{font-family:"Frusy Line",Frusy,sans-serif;color:var(--ink);-webkit-text-stroke:.012em var(--ink)}
+.stk.pink,.stk.purple{color:var(--white);text-shadow:0.060em 0.000em 0 #fff,0.055em 0.023em 0 #fff,0.042em 0.042em 0 #fff,0.023em 0.055em 0 #fff,0.000em 0.060em 0 #fff,-0.023em 0.055em 0 #fff,-0.042em 0.042em 0 #fff,-0.055em 0.023em 0 #fff,-0.060em 0.000em 0 #fff,-0.055em -0.023em 0 #fff,-0.042em -0.042em 0 #fff,-0.023em -0.055em 0 #fff,-0.000em -0.060em 0 #fff,0.023em -0.055em 0 #fff,0.042em -0.042em 0 #fff,0.055em -0.023em 0 #fff,0.120em 0.000em 0 #fff,0.111em 0.046em 0 #fff,0.085em 0.085em 0 #fff,0.046em 0.111em 0 #fff,0.000em 0.120em 0 #fff,-0.046em 0.111em 0 #fff,-0.085em 0.085em 0 #fff,-0.111em 0.046em 0 #fff,-0.120em 0.000em 0 #fff,-0.111em -0.046em 0 #fff,-0.085em -0.085em 0 #fff,-0.046em -0.111em 0 #fff,-0.000em -0.120em 0 #fff,0.046em -0.111em 0 #fff,0.085em -0.085em 0 #fff,0.111em -0.046em 0 #fff}
 .stk.pink{--fill:var(--pink)}
 .stk.purple{--fill:var(--purple)}
-.stk.pink::before,.stk.purple::before{text-shadow:0.060em 0.000em 0 #fff,0.055em 0.023em 0 #fff,0.042em 0.042em 0 #fff,0.023em 0.055em 0 #fff,0.000em 0.060em 0 #fff,-0.023em 0.055em 0 #fff,-0.042em 0.042em 0 #fff,-0.055em 0.023em 0 #fff,-0.060em 0.000em 0 #fff,-0.055em -0.023em 0 #fff,-0.042em -0.042em 0 #fff,-0.023em -0.055em 0 #fff,-0.000em -0.060em 0 #fff,0.023em -0.055em 0 #fff,0.042em -0.042em 0 #fff,0.055em -0.023em 0 #fff,0.120em 0.000em 0 #fff,0.111em 0.046em 0 #fff,0.085em 0.085em 0 #fff,0.046em 0.111em 0 #fff,0.000em 0.120em 0 #fff,-0.046em 0.111em 0 #fff,-0.085em 0.085em 0 #fff,-0.111em 0.046em 0 #fff,-0.120em 0.000em 0 #fff,-0.111em -0.046em 0 #fff,-0.085em -0.085em 0 #fff,-0.046em -0.111em 0 #fff,-0.000em -0.120em 0 #fff,0.046em -0.111em 0 #fff,0.085em -0.085em 0 #fff,0.111em -0.046em 0 #fff}
 .wrap{white-space:normal}
 
 /* ---------- animations papier ---------- */
-.boil{animation:boil .2s steps(1) infinite}
-@keyframes boil{0%{filter:url(#boil1)}33%{filter:url(#boil2)}66%{filter:url(#boil3)}}
+/* Déformation papier : seulement sur les titres, le logo, les transitions et le muscle */
+h1 .stk,h2 .stk,.logo,#trans-text,.m.on{filter:url(#wobble)}
 .enter{animation:paperIn .4s steps(6,jump-start) both}
 @keyframes paperIn{0%{opacity:0;transform:translateY(40px) rotate(-2deg)}34%{opacity:1;transform:translateY(-6px) rotate(.8deg)}67%{transform:translateY(2px) rotate(-.3deg)}100%{opacity:1;transform:none}}
 .slap{animation:slap .4s steps(6,jump-start) both}
@@ -125,7 +125,7 @@ button:focus-visible{outline:3px dashed var(--accent);outline-offset:6px}
 .view{transition:opacity .3s steps(3)}
 .view.dim{opacity:.3}
 .m{opacity:0;pointer-events:none}
-.m.on{opacity:1;animation:boil .2s steps(1) infinite}
+.m.on{opacity:1}
 .m .body{stroke:#111;stroke-width:2.4;stroke-linejoin:round}
 .m .fib{stroke:none;opacity:.5}
 .m .halo{fill:none;stroke:var(--white);stroke-width:9;stroke-linejoin:round}
@@ -176,6 +176,6 @@ button:focus-visible{outline:3px dashed var(--accent);outline-offset:6px}
   .bar>:nth-child(2){display:none}
   .logo{flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){.boil,.stk,.m.on{animation:none!important}.enter,.slap,.trans.go .sheet{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.enter,.slap,.trans.go .sheet{animation-duration:.01s}}
 #s-answer{white-space:normal}
 

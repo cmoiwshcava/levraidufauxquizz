@@ -17,10 +17,8 @@
 <!-- Filtres « papier » : déformation par bruit (turbulent displace) -->
 <svg class="fx" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="boil1" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil2" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil3" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="bleed" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="b"/><feComponentTransfer in="b"><feFuncA type="table" tableValues="0 0 .9 1 1"/></feComponentTransfer></filter>
+    <!-- « wobble » : bruit qui dérive doucement (comme l'évolution du Turbulent Displace), avancé à 15 i/s par js/app.js -->
+    <filter id="wobble" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="t"/><feOffset id="wobble-off" in="t" dx="0" dy="0" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
     <symbol id="loupe" viewBox="0 0 120 150">
       <path d="M46 86 L16 134" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
       <circle cx="70" cy="52" r="38" stroke="#161616" stroke-width="26" fill="none"/>

@@ -268,6 +268,20 @@
     if (e.key === 'ArrowLeft') slideGo(-1);
   });
 
+  /* Évolution du bruit « papier » : la texture dérive en cercle, mise à jour 15 fois par seconde
+     (comme un time remap à 15 i/s), pour un tremblement régulier et discret. */
+  (function wobble() {
+    const off = document.getElementById('wobble-off');
+    if (!off || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    let f = 0;
+    setInterval(() => {
+      f++;
+      const a = f * 0.42;
+      off.setAttribute('dx', (6 * Math.cos(a)).toFixed(2));
+      off.setAttribute('dy', (6 * Math.sin(a * 0.8)).toFixed(2));
+    }, 1000 / 15);
+  })();
+
   renderSubjects();
   show('scr-subject');
 })();
