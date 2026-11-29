@@ -17,8 +17,9 @@
 <!-- Filtres « papier » : déformation par bruit (turbulent displace) -->
 <svg class="fx" aria-hidden="true" focusable="false">
   <defs>
-    <!-- « wobble » : bruit qui dérive doucement (comme l'évolution du Turbulent Displace), avancé à 15 i/s par js/app.js -->
-    <filter id="wobble" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="t"/><feOffset id="wobble-off" in="t" dx="0" dy="0" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil1" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil2" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil3" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
     <symbol id="loupe" viewBox="0 0 120 150">
       <path d="M46 86 L16 134" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
       <circle cx="70" cy="52" r="38" stroke="#161616" stroke-width="26" fill="none"/>
@@ -30,7 +31,7 @@
   </defs>
 </svg>
 
-<main id="paper">
+<main id="paper" class="boil">
 
 <!-- 1. Choix de la matière -->
 <section class="screen" id="scr-subject">
@@ -170,7 +171,7 @@
 
 <!-- Fenêtre de confirmation -->
 <div class="modal" id="modal" hidden>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+  <div class="box boil" role="dialog" aria-modal="true" aria-labelledby="modal-text">
     <p id="modal-text"></p>
     <div class="nav">
       <button class="btn ghost" id="modal-no" type="button">non</button>
@@ -180,7 +181,7 @@
 </div>
 
 <!-- Carte de transition plein écran -->
-<div class="trans" id="trans" hidden><div class="sheet"><div class="paper-fx"><div class="rim"></div><div class="face"><div id="trans-text"></div></div></div></div></div>
+<div class="trans" id="trans" hidden><div class="sheet"><div class="paper-fx boil"><div class="rim"></div><div class="face"><div id="trans-text"></div></div></div></div></div>
 
 <!-- Filigrane -->
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
