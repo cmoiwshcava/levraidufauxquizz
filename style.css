@@ -3,9 +3,9 @@
    Polices : Frusy Regular + Frusy Line Regular (titres autocollant), Frusy Read (texte courant : Frusy avec les contre-formes de Line).
    Effet : lettres « autocollant » (contour blanc épais, trait noir légèrement décalé),
    animations papier (déformation feTurbulence + feDisplacementMap, mouvement image par image). */
-@font-face{font-family:Frusy;src:url(fonts/frusy.ttf?v=202611292046) format("truetype");font-display:block}
-@font-face{font-family:"Frusy Read";src:url(fonts/frusy-read.ttf?v=202611292046) format("truetype");font-display:block}
-@font-face{font-family:"Frusy Line";src:url(fonts/frusy-line.ttf?v=202611292046) format("truetype");font-display:block}
+@font-face{font-family:Frusy;src:url(fonts/frusy.ttf?v=202611292117) format("truetype");font-display:block}
+@font-face{font-family:"Frusy Read";src:url(fonts/frusy-read.ttf?v=202611292117) format("truetype");font-display:block}
+@font-face{font-family:"Frusy Line";src:url(fonts/frusy-line.ttf?v=202611292117) format("truetype");font-display:block}
 :root{--pink:#fd4980;--purple:#8858f0;--ink:#161616;--white:#fff;--soft:#a9a6b0;--line:#3a3740;--accent:var(--purple)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -162,8 +162,9 @@ button:focus-visible{outline:3px dashed var(--accent);outline-offset:6px}
 
 /* Fenêtre de confirmation */
 .modal{position:fixed;inset:0;background:rgba(22,22,22,.78);display:grid;place-items:center;padding:20px;z-index:45}
-.modal .box{background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:0 0 0 5px var(--white),10px 10px 0 5px var(--accent);padding:30px;max-width:460px;width:100%}
+.modal .box{background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:0 0 0 5px var(--white),10px 10px 0 5px var(--accent);padding:34px;max-width:620px;width:100%}
 .modal p{margin:0;font-family:"Frusy Read",Frusy,sans-serif;font-size:38px;line-height:1.15}
+.modal .btn{flex:1 1 0;min-width:0;padding:0 14px;font-size:30px}
 .modal .btn.ghost{background:var(--white);color:var(--ink);border-color:var(--ink)}
 
 @media(max-width:900px){
