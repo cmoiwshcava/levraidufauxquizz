@@ -53,3 +53,7 @@ Créer un dépôt, y déposer tous les fichiers (en gardant les dossiers), puis 
 - `js/storage.js`, `js/config.js` : enregistrement des réponses.
 - `js/skeleton.js` : dessin du squelette et des muscles.
 - `js/quizzes/staps.js` : les 6 muscles et la correction (accents, majuscules et petites fautes tolérés).
+
+## Cache des navigateurs
+
+Chaque fichier est appelé avec `?v=AAAAMMJJHHMM` dans `index.html` (et les polices dans `style.css`). Après une modification, change ce numéro partout pour que les navigateurs rechargent les nouveaux fichiers.

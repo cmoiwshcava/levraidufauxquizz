@@ -3,9 +3,9 @@
    Polices : Frusy Regular + Frusy Line Regular (titres autocollant), Frusy Read (texte courant : Frusy avec les contre-formes de Line).
    Effet : lettres « autocollant » (contour blanc épais, trait noir légèrement décalé),
    animations papier (déformation feTurbulence + feDisplacementMap, mouvement image par image). */
-@font-face{font-family:Frusy;src:url(fonts/frusy.ttf) format("truetype");font-display:block}
-@font-face{font-family:"Frusy Read";src:url(fonts/frusy-read.ttf) format("truetype");font-display:block}
-@font-face{font-family:"Frusy Line";src:url(fonts/frusy-line.ttf) format("truetype");font-display:block}
+@font-face{font-family:Frusy;src:url(fonts/frusy.ttf?v=202611292035) format("truetype");font-display:block}
+@font-face{font-family:"Frusy Read";src:url(fonts/frusy-read.ttf?v=202611292035) format("truetype");font-display:block}
+@font-face{font-family:"Frusy Line";src:url(fonts/frusy-line.ttf?v=202611292035) format("truetype");font-display:block}
 :root{--pink:#fd4980;--purple:#8858f0;--ink:#161616;--white:#fff;--soft:#a9a6b0;--line:#3a3740;--accent:var(--purple)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
