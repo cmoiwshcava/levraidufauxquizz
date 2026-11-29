@@ -20,7 +20,6 @@
     if (id !== 'scr-admin') stopAdminRefresh();
     const jury = id === 'scr-admin' || id === 'scr-slides';
     document.body.classList.toggle('jury', jury);
-    $('mark-bg').setAttribute('fill', jury || id === 'scr-subject' ? '#fd4980' : '#8858f0');
   }
   function ask(text, yes) {
     return new Promise(resolve => {
@@ -39,7 +38,12 @@
   const subjectLabel = id => (SUBJECTS.find(s => s.id === id) || {}).label || id;
   const stk = (e, text) => { e.textContent = text; e.dataset.t = text; return e; };
   const sticker = (text, color) => stk(el('span', 'stk' + (color ? ' ' + color : '')), text);
-  const replay = (e, cls) => { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
+  /* Rejoue une animation ponctuelle puis retire la classe (pour que le tremblement reprenne). */
+  const replay = (e, cls) => {
+    e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls);
+    const end = ev => { if (ev.target === e || cls === 'go') { e.classList.remove(cls); e.removeEventListener('animationend', end); } };
+    e.addEventListener('animationend', end);
+  };
   const item = () => quiz().itemLabel.toLowerCase();
   /* Carte de transition plein écran, façon « manche 1 » : [[texte, couleur], ...] */
   function transition(parts) {
