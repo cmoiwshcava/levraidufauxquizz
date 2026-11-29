@@ -45,12 +45,22 @@
   function transition(parts) {
     return new Promise(resolve => {
       const t = $('trans'), box = $('trans-text'); box.textContent = '';
-      parts.forEach(([txt, col], k) => { if (k) box.append(' '); box.append(sticker(txt, col)); });
+      parts.forEach(([txt, col]) => box.append(sticker(txt, col)));
+      t.style.setProperty('--torn', torn());
       t.hidden = false; replay(t, 'go');
       const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(resolve, reduce ? 0 : 560);
-      setTimeout(() => { t.hidden = true; t.classList.remove('go'); }, reduce ? 0 : 1250);
+      setTimeout(resolve, reduce ? 0 : 420);
+      setTimeout(() => { t.hidden = true; t.classList.remove('go'); }, reduce ? 0 : 1320);
     });
+  }
+  /* Bords de papier déchiré, différents à chaque transition. */
+  function torn() {
+    const top = [], bot = [];
+    for (let x = 0; x <= 100; x += 1.6) {
+      top.push(`${x.toFixed(1)}% ${(Math.random() * 1.6).toFixed(2)}%`);
+      bot.push(`${(100 - x).toFixed(1)}% ${(98.4 + Math.random() * 1.6).toFixed(2)}%`);
+    }
+    return `polygon(${top.concat(bot).join(',')})`;
   }
 
   /* ---------- 1. matière ---------- */

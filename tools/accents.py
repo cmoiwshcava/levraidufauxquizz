@@ -16,8 +16,8 @@ W = 30  # épaisseur du trait de la version Line
 
 def mark(kind):
     """Forme de l'accent, centrée en x=0, posée sur y=0 (cédille : sous y=0)."""
-    if kind == 'acute':   g = LineString([(-60, 0), (60, 140)]).buffer(62)
-    elif kind == 'grave': g = LineString([(60, 0), (-60, 140)]).buffer(62)
+    if kind == 'acute':   g = LineString([(-40, 0), (40, 90)]).buffer(58)
+    elif kind == 'grave': g = LineString([(40, 0), (-40, 90)]).buffer(58)
     elif kind == 'circ':  g = LineString([(-115, 0), (0, 120), (115, 0)]).buffer(52)
     elif kind == 'dier':  g = unary_union([Point(-95, 60).buffer(68), Point(95, 60).buffer(68)])
     elif kind == 'ced':   g = LineString([(10, 0), (-55, -150)]).buffer(48)
@@ -61,7 +61,7 @@ for ch, (base_ch, kind) in TABLE.items():
     m = mark(kind)
     mx0, my0, mx1, my1 = m.bounds
     dx = (x0 + x1) / 2
-    dy = (y1 + 55) if kind != 'ced' else (y0 + 20)
+    dy = (y1 + 45) if kind != 'ced' else (y0 + 20)
     if kind != 'ced': dy -= my0
     name = 'acc_' + format(ord(ch), '04X')
     pen = TTGlyphPen(gs)

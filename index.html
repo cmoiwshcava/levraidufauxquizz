@@ -16,10 +16,9 @@
 <!-- Filtres « papier » : déformation par bruit (turbulent displace) -->
 <svg class="fx" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="boil1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil1" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil2" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil3" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
     <symbol id="loupe" viewBox="0 0 120 150">
       <path d="M46 86 L16 134" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
       <circle cx="70" cy="52" r="38" stroke="#161616" stroke-width="26" fill="none"/>
@@ -31,10 +30,12 @@
   </defs>
 </svg>
 
+<main id="paper" class="boil">
+
 <!-- 1. Choix de la matière -->
 <section class="screen" id="scr-subject">
   <div class="narrow">
-    <div class="logo boil" aria-label="Le vrai du faux">
+    <div class="logo" aria-label="Le vrai du faux">
       <div class="words">
         <span><span class="stk" data-t="le">le</span><span class="stk pink" data-t="VRAI">VRAI</span></span>
         <span><span class="stk" data-t="du">du</span><span class="stk purple" data-t="FAUX">FAUX</span></span>
@@ -102,8 +103,8 @@
 
 <!-- 5. Fin -->
 <section class="screen" id="scr-thanks" hidden>
-  <div class="narrow center" style="padding-top:28vh">
-    <h1 class="boil" style="font-size:clamp(56px,8vw,110px);line-height:1.15">
+  <div class="narrow center" style="padding-top:26vh;max-width:1200px">
+    <h1 style="font-size:clamp(48px,7vw,104px);line-height:1.25">
       <span class="stk purple" data-t="merci">merci</span><br>
       <span class="stk" data-t="d'avoir répondu !">d'avoir répondu !</span>
     </h1>
@@ -165,9 +166,11 @@
   </div>
 </section>
 
+</main>
+
 <!-- Fenêtre de confirmation -->
 <div class="modal" id="modal" hidden>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+  <div class="box boil" role="dialog" aria-modal="true" aria-labelledby="modal-text">
     <p id="modal-text"></p>
     <div class="nav">
       <button class="btn ghost" id="modal-no" type="button">non</button>
@@ -177,7 +180,7 @@
 </div>
 
 <!-- Carte de transition plein écran -->
-<div class="trans" id="trans" hidden><div class="boil" id="trans-text"></div></div>
+<div class="trans" id="trans" hidden><div class="sheet"><div class="paper-fx boil"><div class="rim"></div><div class="face"><div id="trans-text"></div></div></div></div></div>
 
 <!-- Filigrane -->
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
